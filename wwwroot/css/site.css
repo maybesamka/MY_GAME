@@ -1,0 +1,191 @@
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@font-face {
+    font-family: "Minecraft";
+    src: url('/fonts/Minecraftia-Regular.ttf');
+}
+
+
+
+input[type="text"] {
+    padding-top: 10px;
+    box-sizing: border-box;
+    font-size: 14px;
+    line-height: 34px;
+    height: 34px !important;
+}
+
+#moves-list {
+    list-style: decimal;
+    padding-left: 2em;
+}
+
+#moves-list li {
+    margin-bottom: 20px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+h1 {
+    margin-top: 20px;
+}
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+button, .move-btn 
+{
+    background-image: url('/image/buttons.png');
+    background-size: cover;
+    background-position: center;
+    color: black;
+    border: none;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6);
+    font-size: 17px;
+    padding-top: 10px;
+}
+
+.column-move-buttons {
+    position: fixed;
+    left: 20px;
+    top: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    max-height: 60vh;
+    z-index: 5;
+    padding-right: 10px;
+}
+
+.move-btn {
+    min-width: 200px;
+}
+
+.bottom-right-buttons {
+    position: fixed;
+    right: 20px;
+    top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.setting-btn {
+    background-image: url('/image/setting_button.png');
+    color: black;
+}
+
+.hmac {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+body {
+    font-family: Minecraft, monospace;
+    min-height: 100vh;
+    margin: 0;
+    background: url('/image/background.png') repeat center top;
+    image-rendering: pixelated;
+}
+
+    body::after {
+        content: "";
+        position: fixed;
+        inset: 0 auto 0 60%;
+        transform: translateX(-60%);
+        width: 70%;
+        z-index: -1;
+        background: url('/image/center.png') repeat center top;
+        image-rendering: pixelated;
+    }
+
+
+.navbar {
+    background-image: url('/image/setting_button.png');
+    background-repeat: repeat;
+    border-bottom: 4px solid black;
+}
+
+.settings-menu {
+    margin-left: 200px;
+}
+
+.navbar-nav .nav-link {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.navbar-brand {
+    margin-right: 50px;
+    margin-left: 50px;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.navbar-brand, .nav-link {
+    padding-top: 20px;
+    padding-bottom: 4px;
+}
+
+.center-banner {
+    height: 150px;
+    background-image: url('/image/game_name.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.validation-summary-errors ul, .evenError {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 3px;
+    color: red;
+    margin-bottom: 3px;
+    font-weight: bold;
+    text-shadow: 2px 2px 0 #000, -1px -1px 0 #000 !important;
+    animation: shownhide 2s forwards;
+}
+
+@keyframes shownhide {
+    0%, 70% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+#hmacDialog, #rulesDialog {
+    padding: 20px;
+    font-family: Arial;
+    font-weight: bold;
+}
+
+.round-choices {
+    display: flex;
+    justify-content: space-around;
+    gap: 40px;
+    width: 100%;
+    max-width: 600px;
+    margin: 20px auto;
+    font-weight: bold;
+    font-size: 30px;
+}
+
+.round-choices + form {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.choice {
+    text-align: center;
+}
+

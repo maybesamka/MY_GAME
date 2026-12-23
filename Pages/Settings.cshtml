@@ -1,0 +1,59 @@
+﻿@page
+@model MY_GAME.Pages.SettingsModel
+
+<p class="evenError" style="min-height: 24px;" color red>
+    @if (Model.Moves.Count % 2 == 0)
+    {
+        <text>Number of moves is even. Make it odd to play.</text>
+    }
+</p>
+<div class="settings-menu">
+    <form method="post">
+        <input type="number" name="count" min="3"/>
+        <button type="submit" asp-page-handler="Setcount">Set count of moves</button>
+        <button type="submit" asp-page-handler="Reset"> Reset</button>
+    </form>
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <ul id="moves-list">
+        @for (int i = 0; i < Model.Moves.Count; i++)
+        {
+            <li data-index="@i">
+                @Model.Moves[i]
+                <form method="post">
+                    <button type="submit" asp-page-handler="Delete" asp-route-id="@i">Delete</button>
+                </form>
+                <form method="post">
+                    <input type="text" name="newName" value="@Model.Moves[i]" />
+                    <button type="submit" asp-page-handler="Rename" asp-route-id="@i">Rename</button>
+                </form>
+            </li>
+        }
+    </ul>
+
+
+    <script>
+        const list = document.getElementById('moves-list');
+
+        new Sortable(list, 
+            {
+                animation: 100,
+        
+                onEnd: function () 
+                {
+                    const order = Array.from(list.querySelectorAll('li')).map(li => Number(li.dataset.index));
+
+                    fetch('?handler=Reorder', 
+                    {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(order)
+                        }).then(r => {
+                            if (!r.ok) alert('Reorder failed');
+                            else location.reload();
+                        });
+                }
+            });
+    </script>
+</div>

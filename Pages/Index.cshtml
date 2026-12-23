@@ -1,0 +1,127 @@
+﻿@page
+@model IndexModel
+@using MY_GAME.Models
+
+
+@{
+    var title = GameState.Result == null ? "CHOOSE YOUR MOVE!"
+              : GameState.Result == 1 ? "YOU WIN!"
+              : GameState.Result == -1 ? "YOU LOSE!"
+              : "DRAW!";
+}
+
+@if (Model.Moves.Count % 2 == 1 && Model.Moves.Count >= 3)
+{
+    <h1 style="text-align: center">@title</h1>
+    <p class="hmac">Computer HMAC: @GameState.Hmac</p>
+    @if (GameState.Result != null)
+    {
+        <div class="round-choices">
+            <div class="choice">
+                <p>Player chose:</p>
+                <p>@Model.Moves[GameState.PlayerMove.Value]</p>
+            </div>
+            <div class="choice">
+                <p>Computer chose:</p>
+                <p>@Model.Moves[GameState.ComputerMove.Value]</p>
+            </div>
+        </div>
+
+        <form method="post">
+            <button type="submit" asp-page-handler="NewRound">
+                New Round
+            </button>
+        </form>
+
+    }
+    else
+    {
+        <div class="column-move-buttons">
+            @for (int i = 0; i < Model.Moves.Count; i++)
+            {
+            <form method="post">
+                <button class ="btn move-btn m-2" type = "submit" asp-page-handler = "Play" name = "moveIndex" value = "@i">
+                    @Model.Moves[i]
+                </button> 
+            </form>
+            }
+        </div>
+    }
+}
+else
+{
+    <h2 style="text-align: center">Number of moves must be odd. Go to Settings.</h2>
+}
+
+<div class="bottom-right-buttons">
+    <button type="button" id="openRules">Rules</button>
+    <button type="button" id="openHmac">Calculate HMAC</button>
+</div>
+
+<dialog id="hmacDialog">
+    <button type="button" id="closeHmac">CLOSE</button>
+    <p></p>
+
+
+    <p>HMAC: @GameState.Hmac</p>
+
+    @if (GameState.Result != null)
+    {
+        <p>Key: @GameState.Key</p>
+
+        <p>Computer's move: <input type="text" id="calcMove" value="@Model.Moves[GameState.ComputerMove.Value]" style="width: 30ch" /></p>
+        <p>Key: <input type="text" id="calcKey" style="width: 75ch"> </p>
+
+        <button type="button" id="calcBtn">Calculate</button>
+        <p id="calcOut"></p>
+    }
+
+</dialog>
+
+<script>
+    document.getElementById('openHmac').onclick = () => 
+    {
+        document.getElementById('hmacDialog').showModal();
+    };
+    document.getElementById('closeHmac').onclick = () => 
+    {
+        document.getElementById('hmacDialog').close();
+    };
+
+    document.getElementById('calcBtn').onclick = () => 
+    {
+        const move = calcMove.value.trim();
+        const key = calcKey.value.trim();
+
+        if (!move || !key) return calcOut.textContent = "Enter move and key";
+
+        fetch(`?handler=CalcHmac&key=${encodeURIComponent(key)}&move=${encodeURIComponent(move)}`)
+            .then(r => r.text())
+            .then(t => {
+                const expected = "@GameState.Hmac";
+                const ok = t.trim().toUpperCase() === expected.trim().toUpperCase();
+
+                calcOut.textContent = t + (ok ? " — VALID" : " — INVALID");
+             });
+    };
+</script>
+
+<dialog id="rulesDialog">
+    <button type="button" id="closeRules">CLOSE</button>
+    <h1>Rules</h1>
+    <p>Pick a move — the computer has already chosen its move in advance, and you can verify its honesty via the HMAC code.</p>
+    <p>The move order is set in Settings by drag-and-drop: each move beats the ones listed below it. </p>
+    <p>for example, Rock/Scissors/Paper - Rock beats Scissors, Scissors beats Paper, and Paper beats Rock.</p>
+    <p>After the round, you'll see the computer's move and the secret key to confirm it didn't change its choice after yours.</p>
+</dialog>
+
+<script>
+    document.getElementById('openRules').onclick = () => 
+    {
+        document.getElementById('rulesDialog').showModal();
+    };
+    document.getElementById('closeRules').onclick = () => 
+    {
+        document.getElementById('rulesDialog').close();
+    };
+</script>

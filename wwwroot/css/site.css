@@ -82,6 +82,12 @@ button, .move-btn
     color: black;
 }
 
+button:disabled {
+    opacity: 0.6;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
 .hmac {
     position: fixed;
     bottom: 20px;

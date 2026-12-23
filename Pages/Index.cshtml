@@ -34,19 +34,17 @@
         </form>
 
     }
-    else
-    {
-        <div class="column-move-buttons">
-            @for (int i = 0; i < Model.Moves.Count; i++)
-            {
-            <form method="post">
-                <button class ="btn move-btn m-2" type = "submit" asp-page-handler = "Play" name = "moveIndex" value = "@i">
-                    @Model.Moves[i]
-                </button> 
-            </form>
-            }
-        </div>
-    }
+
+    <div class="column-move-buttons">
+        @for (int i = 0; i < Model.Moves.Count; i++)
+        {
+        <form method="post">
+                <button class="btn move-btn m-2" type="submit" asp-page-handler="Play" name="moveIndex" value="@i" disabled="@(GameState.Result != null)">
+                @Model.Moves[i]
+            </button> 
+        </form>
+        }
+    </div>
 }
 else
 {
